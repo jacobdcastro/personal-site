@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "vite dev --port 1414",
     "generate-routes": "tsr generate",
-    "build": "bun scripts/generate-seo-files.ts && bun scripts/generate-og-image.ts && bun scripts/generate-favicon.ts && bun scripts/generate-resume.tsx && vite build",
+    "build": "bun scripts/generate-seo-files.ts && bun scripts/generate-og-image.ts && bun scripts/generate-favicon.ts && bun scripts/generate-resume.tsx && vite build && bun scripts/verify-job-hunt-not-published.ts",
     "generate-seo": "bun scripts/generate-seo-files.ts",
     "generate-og": "bun scripts/generate-og-image.ts",
     "generate-favicon": "bun scripts/generate-favicon.ts",

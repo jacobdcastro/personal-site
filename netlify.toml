@@ -1,6 +1,20 @@
 [build]
   command = "bun run build"
   publish = "dist/client"
+
+# job-hunt/ lives in the repo for private use only; it is not part of dist/client.
+# these redirects block accidental exposure if anything ever copied it into the deploy.
+[[redirects]]
+  from = "/job-hunt"
+  to = "/"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/job-hunt/*"
+  to = "/"
+  status = 404
+  force = true
 [dev]
   command = "npm run dev"
   targetPort = 3000

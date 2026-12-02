@@ -8,6 +8,7 @@ import remarkGfm from "remark-gfm";
 import remarkMdxFrontmatter from "remark-mdx-frontmatter";
 import { defineConfig } from "vite";
 
+// job-hunt/ at repo root is private workspace markdown — never import from it in src/.
 const config = defineConfig({
 	resolve: { tsconfigPaths: true },
 	plugins: [
