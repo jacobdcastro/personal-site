@@ -29,7 +29,7 @@ export function PlainNav({ links, hidden = false }: PlainNavProps) {
 			className={
 				hidden
 					? "sr-only"
-					: "flex h-full w-full flex-col items-center overflow-y-auto px-6 py-12"
+					: "flex h-full w-full flex-col items-center overflow-y-auto px-6 pt-24 pb-20"
 			}
 		>
 			<ul
@@ -64,7 +64,7 @@ export function PlainNav({ links, hidden = false }: PlainNavProps) {
 									<span className="sr-only"> (opens in new tab)</span>
 								)}
 								{!hidden && (
-									<span className="mx-auto mt-0.5 block max-w-sm text-sm text-neutral-500 transition-colors group-hover:text-neutral-400">
+									<span className="mx-auto mt-0.5 block max-w-sm text-sm text-neutral-400 transition-colors group-hover:text-neutral-200">
 										{link.description}
 									</span>
 								)}

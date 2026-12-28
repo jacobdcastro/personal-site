@@ -141,10 +141,10 @@ function LinkStar({ entry, onMeshRef, onLabelRef, isFocused }: LinkStarProps) {
 					>
 						<span
 							aria-hidden
-							className="col-start-1 row-span-2 row-start-1 w-px bg-white/50 transition-colors group-hover:bg-white/80"
+							className="col-start-1 row-span-2 row-start-1 w-px bg-white/65 transition-colors group-hover:bg-white/90"
 						/>
 						<span
-							className={`col-start-2 row-start-1 pl-1.5 whitespace-nowrap font-mono text-[11px] leading-none tracking-wide text-white/70 group-hover:text-white${isFocused ? " outline outline-1 outline-offset-2 outline-white/80" : ""}`}
+							className={`col-start-2 row-start-1 pl-1.5 whitespace-nowrap font-mono text-[11px] leading-none tracking-wide text-white${isFocused ? " outline outline-1 outline-offset-2 outline-white/80" : ""}`}
 							style={{
 								textShadow:
 									"0 0 6px rgba(0,0,0,0.95), 0 0 12px rgba(0,0,0,0.7), 0 1px 2px rgba(0,0,0,0.9)",
@@ -228,7 +228,8 @@ export function LinkStars({ links, active = true }: LinkStarsProps) {
 			mesh.scale.setScalar(scale);
 
 			if (entry.label) {
-				const targetOpacity = zoomLocked ? 0 : opacity;
+				// Keep front-facing labels legible while preserving the depth fade.
+				const targetOpacity = zoomLocked ? 0 : Math.sqrt(opacity);
 
 				if (snap) {
 					entry.labelOpacity = targetOpacity;

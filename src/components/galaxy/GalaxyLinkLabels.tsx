@@ -84,7 +84,11 @@ export function GalaxyLinkLabels({
 				}
 
 				const isFocused = focusedLinkId === link.id;
-				const targetOpacity = zoomLocked ? 0 : isFocused ? 1 : match.opacity;
+				const targetOpacity = zoomLocked
+					? 0
+					: isFocused
+						? 1
+						: Math.sqrt(match.opacity);
 
 				let smooth = smoothRef.current.get(link.id);
 				if (!smooth) {

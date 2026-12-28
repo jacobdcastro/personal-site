@@ -70,13 +70,25 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				>
 					Skip to main content
 				</a>
-				<Link
-					to="/"
-					data-ship-cursor="terminal"
-					className="fixed top-4 left-4 z-50 font-serif text-lg tracking-tight text-neutral-300 transition-colors hover:text-neutral-100 sm:text-xl"
-				>
-					Jacob D. Castro
-				</Link>
+				<header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-start justify-between gap-3 px-4 pt-4">
+					<Link
+						to="/"
+						data-ship-cursor="terminal"
+						className="pointer-events-auto font-serif text-lg leading-tight tracking-tight text-neutral-200 transition-colors hover:text-white sm:text-xl"
+					>
+						<span className="block">Jacob D. Castro</span>
+						<span className="mt-1 block font-sans text-xs font-normal tracking-normal text-neutral-400 sm:text-sm">
+							Senior Software Engineer
+						</span>
+					</Link>
+					<a
+						href="/resume.pdf"
+						data-ship-cursor="terminal"
+						className="pointer-events-auto rounded-md border border-neutral-600 bg-black/80 px-3 py-1.5 font-sans text-sm text-neutral-200 backdrop-blur-sm transition-colors hover:border-neutral-400 hover:text-white focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-white"
+					>
+						Résumé
+					</a>
+				</header>
 				<main id="main-content">{children}</main>
 				<Scripts />
 			</body>
